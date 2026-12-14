@@ -1,0 +1,103 @@
+/* Joc "El camí cap al carrer": mateixa paleta que la pàgina principal */
+:root {
+  --pissarra: #2C3E50;       /* capçalera i títols */
+  --terracota: #D96B43;      /* botó principal */
+  --terracota-fosca: #B9552F;
+  --terracota-text: #A84E2B; /* terracota fosca per a text (contrast) */
+  --salvia: #5E8B7E;         /* vora superior de les targetes */
+  --sorra: #F4F1EA;          /* fons */
+  --carbo: #333333;          /* text */
+  --targeta: #FBF9F5;
+  --vora: #DDD6C8;
+  --text-suau: #5A5A5A;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--sorra);
+  color: var(--carbo);
+  font: 18px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main { max-width: 640px; margin: 0 auto; padding: 24px 18px 48px; }
+
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  color: var(--pissarra);
+}
+h1 { font-size: clamp(1.9rem, 6vw, 2.5rem); margin: .4em 0; }
+h2 { font-size: 1.45rem; margin: .3em 0 .5em; }
+
+a { color: var(--terracota-text); }
+a:hover { color: var(--pissarra); }
+
+.petit { color: var(--text-suau); font-size: .9rem; }
+
+/* Barres de diners, salut i suport */
+.barres {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+  font-size: .85rem;
+  color: var(--pissarra);
+  font-weight: 600;
+}
+.barra {
+  height: 8px;
+  margin-top: 4px;
+  background: var(--vora);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.barra i { display: block; height: 100%; background: var(--terracota); }
+
+/* Targetes */
+.carta {
+  background: var(--targeta);
+  border: 1px solid var(--vora);
+  border-top: 4px solid var(--salvia);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 14px;
+}
+
+.pregunta { font-weight: 700; margin-top: 18px; color: var(--pissarra); }
+
+/* Botons d'opció */
+button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 14px 16px;
+  text-align: left;
+  font: inherit;
+  color: var(--carbo);
+  background: #fff;
+  border: 1px solid var(--vora);
+  border-radius: 10px;
+  cursor: pointer;
+}
+button:hover,
+button:focus-visible { border-color: var(--pissarra); outline: 2px solid var(--pissarra); outline-offset: 1px; }
+
+/* Botó principal */
+button.principal {
+  background: var(--terracota);
+  color: #fff;
+  border: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+}
+button.principal:hover,
+button.principal:focus-visible { background: var(--terracota-fosca); outline-color: var(--pissarra); }
+
+/* Resultat de cada decisió */
+.sort { border-left: 4px solid var(--terracota); padding-left: 12px; }
+.canvis { color: var(--terracota-text); font-size: .9rem; }
+
+li { margin-bottom: 8px; }

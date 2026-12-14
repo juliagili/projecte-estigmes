@@ -1,0 +1,14 @@
+.boto-joc {
+  display: inline-block;
+  padding: 14px 24px;
+  background: #e5a64b;
+  color: #171a21;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 10px;
+}
+
+.boto-joc:hover,
+.boto-joc:focus-visible {
+  background: #f2bc6b;
+}

@@ -1,0 +1,223 @@
+/* Paleta: calidesa humana + rigor social */
+:root {
+  --pissarra: #2C3E50;      /* rigor: capçalera, títols */
+  --terracota: #D96B43;     /* calidesa: botó, accents */
+  --terracota-text: #A84E2B;/* terracota més fosca per a text i enllaços (contrast) */
+  --terracota-fosca: #B9552F;
+  --salvia: #CF9FFF;        /* esperança: targetes */
+  --sorra: #F4F1EA;         /* fons */
+  --carbo: #333333;         /* text */
+  --targeta: #FBF9F5;
+  --vora: #DDD6C8;
+  --text-suau: #5A5A5A;
+  --fons-joc: #E9E4D8;
+  --radi: 12px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--sorra);
+  color: var(--carbo);
+  font: 18px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+a { color: var(--terracota-text); }
+a:hover { color: var(--pissarra); }
+a:focus-visible { outline: 3px solid var(--salvia); outline-offset: 3px; border-radius: 4px; }
+
+/* Capçalera i menú */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--pissarra);
+  color: var(--sorra);
+  padding: 12px 20px;
+}
+
+header p { margin: 0 0 6px; font-size: .85rem; opacity: .85; }
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav a {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid rgba(244, 241, 234, .45);
+  border-radius: 999px;
+  color: var(--sorra);
+  text-decoration: none;
+  font-size: .95rem;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background: var(--sorra);
+  color: var(--pissarra);
+  outline-color: var(--sorra);
+}
+
+/* Contingut */
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+
+section { scroll-margin-top: 110px; }
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  color: var(--pissarra);
+}
+
+h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); margin: 0 0 .5em; }
+h2 { font-size: 1.5rem; margin: 1.6em 0 .6em; }
+h3 { font-size: 1.15rem; margin: 0 0 .4em; }
+
+/* Inici */
+#inici {
+  padding: 64px 0 48px;
+  border-bottom: 1px solid var(--vora);
+}
+
+#inici h1 { max-width: 18ch; }
+
+#inici p {
+  display: inline-block;
+  margin: .4em 0 0;
+  padding-left: 16px;
+  border-left: 4px solid var(--terracota);
+  font: italic 1.4rem/1.4 Georgia, serif;
+  color: var(--terracota-text);
+}
+
+/* Què és un estigma */
+#estigma { padding: 48px 0 24px; }
+
+#estigma > h3 {
+  font: 400 1.15rem/1.6 system-ui, sans-serif;
+  color: var(--carbo);
+  padding: 18px 20px;
+  background: var(--targeta);
+  border: 1px solid var(--vora);
+  border-left: 4px solid var(--pissarra);
+  border-radius: 0 var(--radi) var(--radi) 0;
+}
+
+#estigma ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+#estigma li {
+  background: var(--salvia);
+  border: 1px solid #4F7A6D;
+  border-top: 4px solid var(--pissarra);
+  border-radius: var(--radi);
+  padding: 18px 20px;
+  color: #0F1A17;
+}
+
+#estigma li h3,
+#estigma li p { color: #0F1A17; }
+
+#estigma li p { margin: 0; font-size: 1rem; }
+
+/* Joc */
+#joc {
+  margin-top: 40px;
+  padding: 36px 28px;
+  background: var(--fons-joc);
+  border: 1px solid var(--vora);
+  border-radius: var(--radi);
+}
+
+#joc h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+#joc p { color: var(--carbo); max-width: 52ch; }
+
+.boto-joc {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 14px 26px;
+  background: var(--terracota);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: background .15s;
+}
+
+.boto-joc:hover,
+.boto-joc:focus-visible {
+  background: var(--terracota-fosca);
+  color: #fff;
+}
+
+/* Peu */
+footer {
+  border-top: 1px solid var(--vora);
+  padding: 20px;
+  text-align: center;
+  font-size: .85rem;
+  color: var(--text-suau);
+}
+
+footer p { margin: 4px 0; }
+
+@media (max-width: 520px) {
+  body { font-size: 17px; }
+  #inici { padding: 40px 0 32px; }
+  #joc { padding: 26px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .boto-joc { transition: none; }
+}
+
+#sensellarisme { padding: 48px 0 24px; }
+
+#sensellarisme > h3 {
+  font: 400 1.15rem/1.6 system-ui, sans-serif;
+  color: var(--carbo);
+  padding: 18px 20px;
+  background: var(--targeta);
+  border: 1px solid var(--vora);
+  border-left: 4px solid var(--pissarra);
+  border-radius: 0 var(--radi) var(--radi) 0;
+}
+
+/* Imatge al costat del text d'inici */
+#inici {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.imatge-inici {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply; /* el fons blanc es fon amb el de la pàgina */
+}
+
+@media (max-width: 640px) {
+  #inici { grid-template-columns: 1fr; }
+}
